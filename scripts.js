@@ -2,6 +2,8 @@ const form = document.querySelector("#simulation-form");
 const list = document.querySelector("#simulation-list");
 const emptyState = document.querySelector("#empty-state");
 const clearButton = document.querySelector("#clear-simulations");
+const sidebarList = document.querySelector("#sidebar-list");
+const sidebarEmpty = document.querySelector("#sidebar-empty");
 
 const storageKey = "simulations";
 
@@ -33,10 +35,13 @@ const saveSimulations = (simulations) => {
 const renderSimulations = (simulations) => {
   list.innerHTML = "";
   emptyState.style.display = simulations.length ? "none" : "block";
+  sidebarList.innerHTML = "";
+  sidebarEmpty.style.display = simulations.length ? "none" : "block";
 
   simulations.forEach((simulation) => {
     const card = document.createElement("article");
     card.className = "simulation-card";
+    card.id = `simulation-${simulation.id}`;
 
     const title = document.createElement("h3");
     title.textContent = simulation.name;
@@ -56,6 +61,20 @@ const renderSimulations = (simulations) => {
     }
 
     list.append(card);
+
+    const sidebarItem = document.createElement("li");
+    const sidebarLink = document.createElement("a");
+    sidebarLink.className = "sidebar-tab";
+    sidebarLink.href = `#${card.id}`;
+
+    const sidebarTitle = document.createElement("strong");
+    sidebarTitle.textContent = simulation.name;
+    const sidebarMeta = document.createElement("span");
+    sidebarMeta.textContent = simulation.link ? "Har länk" : "Ingen länk ännu";
+
+    sidebarLink.append(sidebarTitle, sidebarMeta);
+    sidebarItem.append(sidebarLink);
+    sidebarList.append(sidebarItem);
   });
 };
 

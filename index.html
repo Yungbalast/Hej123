@@ -7,52 +7,65 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container">
-        <p class="eyebrow">Simulationshubben</p>
-        <h1>Din plats för framtida simulationer</h1>
-        <p class="lead">
-          Lägg till nya simulationer allt eftersom du bygger dem. Varje simulation sparas lokalt i
-          webbläsaren så att du snabbt kan komma tillbaka.
-        </p>
-      </div>
-    </header>
-
-    <main class="container">
-      <section class="add-panel">
-        <h2>Lägg till en simulation</h2>
-        <form id="simulation-form">
-          <label>
-            Namn
-            <input name="name" type="text" placeholder="Ex. Pendel-simulering" required />
-          </label>
-          <label>
-            Beskrivning
-            <textarea name="description" rows="3" placeholder="Kort beskrivning av simulationen"></textarea>
-          </label>
-          <label>
-            Länk (valfritt)
-            <input name="link" type="url" placeholder="https://" />
-          </label>
-          <button type="submit">Spara simulation</button>
-        </form>
-      </section>
-
-      <section class="list-panel">
-        <div class="list-header">
-          <h2>Dina simulationer</h2>
-          <button id="clear-simulations" type="button">Rensa lista</button>
+    <aside class="sidebar" aria-label="Snabbflikar för simulationer">
+      <div class="sidebar-inner">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Simulationer</span>
+          <span class="sidebar-hint">Hovra för att öppna</span>
         </div>
-        <p id="empty-state">Inga simulationer ännu. Lägg till din första ovan!</p>
-        <div id="simulation-list" class="simulation-grid"></div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <p>Bygg vidare genom att länka till live-demo, kod eller dokumentation.</p>
+        <p id="sidebar-empty" class="sidebar-empty">Inga flikar än.</p>
+        <ul id="sidebar-list" class="sidebar-list" aria-live="polite"></ul>
       </div>
-    </footer>
+    </aside>
+
+    <div class="page-content">
+      <header class="site-header">
+        <div class="container">
+          <p class="eyebrow">Simulationshubben</p>
+          <h1>Din plats för framtida simulationer</h1>
+          <p class="lead">
+            Lägg till nya simulationer allt eftersom du bygger dem. Varje simulation sparas lokalt i
+            webbläsaren så att du snabbt kan komma tillbaka.
+          </p>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="add-panel">
+          <h2>Lägg till en simulation</h2>
+          <form id="simulation-form">
+            <label>
+              Namn
+              <input name="name" type="text" placeholder="Ex. Pendel-simulering" required />
+            </label>
+            <label>
+              Beskrivning
+              <textarea name="description" rows="3" placeholder="Kort beskrivning av simulationen"></textarea>
+            </label>
+            <label>
+              Länk (valfritt)
+              <input name="link" type="url" placeholder="https://" />
+            </label>
+            <button type="submit">Spara simulation</button>
+          </form>
+        </section>
+
+        <section class="list-panel">
+          <div class="list-header">
+            <h2>Dina simulationer</h2>
+            <button id="clear-simulations" type="button">Rensa lista</button>
+          </div>
+          <p id="empty-state">Inga simulationer ännu. Lägg till din första ovan!</p>
+          <div id="simulation-list" class="simulation-grid"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <p>Bygg vidare genom att länka till live-demo, kod eller dokumentation.</p>
+        </div>
+      </footer>
+    </div>
 
     <script src="scripts.js"></script>
   </body>
