@@ -20,6 +20,129 @@ body {
   color: var(--ink);
 }
 
+.page-content {
+  padding-left: 72px;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 56px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  transition: width 0.3s ease, box-shadow 0.3s ease;
+  transition-delay: 0.5s;
+  z-index: 10;
+}
+
+.sidebar:hover,
+.sidebar:focus-within {
+  width: 260px;
+  box-shadow: 20px 0 40px -30px rgba(15, 23, 42, 0.6);
+  transition-delay: 0s;
+}
+
+.sidebar-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 16px;
+}
+
+.sidebar-header {
+  display: grid;
+  gap: 6px;
+}
+
+.sidebar-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  color: #cbd5f5;
+  opacity: 0;
+}
+
+.sidebar-hint {
+  font-size: 0.75rem;
+  color: rgba(226, 232, 240, 0.7);
+  opacity: 0;
+}
+
+.sidebar-empty {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.7);
+  opacity: 0;
+}
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.sidebar-tab {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid transparent;
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+.sidebar-tab::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.sidebar-tab:hover,
+.sidebar-tab:focus-visible {
+  background: rgba(148, 163, 184, 0.24);
+  border-color: rgba(226, 232, 240, 0.4);
+}
+
+.sidebar-tab strong {
+  font-size: 0.95rem;
+  color: #f8fafc;
+  opacity: 0;
+}
+
+.sidebar-tab span {
+  font-size: 0.75rem;
+  color: rgba(226, 232, 240, 0.7);
+  opacity: 0;
+}
+
+.sidebar,
+.sidebar * {
+  transition: opacity 0.2s ease;
+}
+
+.sidebar:hover .sidebar-title,
+.sidebar:focus-within .sidebar-title,
+.sidebar:hover .sidebar-hint,
+.sidebar:focus-within .sidebar-hint,
+.sidebar:hover .sidebar-empty,
+.sidebar:focus-within .sidebar-empty,
+.sidebar:hover .sidebar-tab span,
+.sidebar:focus-within .sidebar-tab span,
+.sidebar:hover .sidebar-tab strong,
+.sidebar:focus-within .sidebar-tab strong {
+  opacity: 1;
+}
+
 .container {
   width: min(100%, 1000px);
   margin: 0 auto;
@@ -162,6 +285,19 @@ button:hover {
 }
 
 @media (max-width: 640px) {
+  .page-content {
+    padding-left: 64px;
+  }
+
+  .sidebar {
+    width: 48px;
+  }
+
+  .sidebar:hover,
+  .sidebar:focus-within {
+    width: 220px;
+  }
+
   .list-header {
     flex-direction: column;
     align-items: flex-start;
